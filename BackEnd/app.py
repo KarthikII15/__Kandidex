@@ -22,9 +22,9 @@ def upload_files():
 
     # If empty, fallback to default skills
     skills_to_rate = [s.strip() for s in skills_input.split(',')] if skills_input else [
-    "Communication Skills", "Technical Knowledge", "Problem Solving"
-]
-    
+        "Communication Skills", "Technical Knowledge", "Problem Solving"
+    ]
+
     print("Transcript received:", transcript is not None)
     print("Test received:", test is not None)
 
@@ -35,23 +35,25 @@ def upload_files():
     test_path = os.path.join(UPLOAD_FOLDER, test.filename)
     transcript.save(transcript_path)
     test.save(test_path)
-    
+
     print("Extracting text from files...")
 
     # Extract text
     transcript_raw = extract_text_from_file(transcript_path)
     test_raw = extract_text_from_file(test_path)
 
+    # Print first 100 characters for debugging
+    print("Transcript text:", transcript_raw[:100])
 
-    print("Transcript text:", transcript_raw[:100])  # Print first 100 characters for debugging
-    
-    email_draft = generate_evaluation(transcript_raw, test_raw, job_role, skills_to_rate)
+    email_draft = generate_evaluation(
+        transcript_raw, test_raw, job_role, skills_to_rate)
 
     print("Email draft generated successfully!\n")
     print("Time taken for email generation:", time.time() - start)
 
     return jsonify({'result': email_draft})
     # return email_draft
+
 
 if __name__ == '__main__':
     app.run(debug=True)
